@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#100F0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4EFE4" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/AppIcon_Night_32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/AppIcon_Night_192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/AppIcon_Night_512.png">
+<link rel="apple-touch-icon" href="/assets/AppIcon_Night_180.png">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/tokens.css"><link rel="stylesheet" href="/legal.css">
+<title>ShowFuseBot · ShowFuse</title>
+<meta name="description" content="Information about ShowFuseBot, the polite event discovery crawler for ShowFuse: what it reads, how it obeys robots.txt, and how venues can opt out or contact us.">
+<link rel="canonical" href="https://showfuseapp.com/bot">
+</head>
+<body>
+<header><div class="wrap hdr"><a class="logo" href="/" aria-label="ShowFuse"><span class="headmark" role="img" aria-label="ShowFuse"></span></a><nav><a href="/faq">FAQ</a><a href="/support">Support</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav></div></header>
+<main class="wrap doc">
+<div class="kicker">Crawler</div>
+<h1>SHOWFUSEBOT</h1>
+<div class="meta">User-Agent: ShowFuseBot/1.0 (+https://showfuseapp.com/bot)</div>
+<p class="lead"><b>ShowFuseBot helps fans discover upcoming live music at independent venues and sends them straight to the official ticket link.</b></p>
+
+<h2>What ShowFuseBot reads</h2>
+<p>ShowFuseBot reads only public event pages on music venues' own websites that publish standard <code>schema.org/Event</code> structured data (JSON-LD). It records factual listing details only:</p>
+<ul>
+<li>Artist / performer name</li>
+<li>Event date and start time</li>
+<li>Venue name, city, and state</li>
+<li>The official HTTPS ticket link and source page URL</li>
+</ul>
+<p>ShowFuseBot does <b>not</b> copy images, photos, artwork, show descriptions, or reviews. It never sells tickets and never crawls third-party ticket marketplaces or aggregators. Every staged listing is reviewed by a human on the ShowFuse team before it appears in the app.</p>
+
+<h2>How we crawl politely</h2>
+<ul>
+<li><b>Strict <code>robots.txt</code> compliance:</b> ShowFuseBot checks your site's <code>robots.txt</code> (product token <code>ShowFuseBot</code>, per RFC 9309) before requesting pages. If <code>robots.txt</code> is unreachable or returns an error, ShowFuseBot treats the host as disallowed and stops.</li>
+<li><b>Slow, single-connection pacing:</b> One connection per host at a time, honoring any <code>Crawl-delay</code> directive with a minimum floor of at least 2 seconds between requests.</li>
+<li><b>Immediate stop on refusal:</b> A <code>401</code> or <code>403</code> response stops requests to that host automatically for 30 days. A <code>429</code> response honors <code>Retry-After</code> (or pauses for at least 24 hours).</li>
+<li><b>Transparent &amp; stateless:</b> HTTPS only, no cookies, no browser spoofing, and clear identification via <code>ShowFuseBot/1.0 (+https://showfuseapp.com/bot)</code>.</li>
+</ul>
+
+<h2>How to opt out</h2>
+<p>To block ShowFuseBot from your website at any time, add the following to your <code>robots.txt</code>:</p>
+<pre style="background:var(--surface,#1B1815);border:1px solid var(--border,rgba(244,239,228,.12));border-radius:10px;padding:14px 16px;overflow-x:auto"><code>User-agent: ShowFuseBot
+Disallow: /</code></pre>
+<p>Or email us directly and we will remove your site from our list right away.</p>
+
+<h2>Venues: claim your page</h2>
+<p>Want to manage your venue's calendar directly on ShowFuse instead? Create a Venue account in the app or on <a href="https://app.showfuseapp.com">app.showfuseapp.com</a> and claim your room.</p>
+
+<h2>Contact</h2>
+<p>Questions, opt-out requests, or corrections? Email <a href="mailto:info@showfuseapp.com">info@showfuseapp.com</a> with your domain and we'll respond promptly.</p>
+</main>
+<footer><div class="wrap">ShowFuse · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/community">Community</a> · <a href="/faq">FAQ</a> · <a href="/support">Support</a> · <a href="/contact?topic=investors">Investors</a> · <a href="/contact?topic=advertising">Ad space</a> · <a href="mailto:info@showfuseapp.com">info@showfuseapp.com</a><br>Questions about these documents: info@showfuseapp.com</div></footer>
+</body>
+</html>
